@@ -1,5 +1,9 @@
 # Cockpit Tailscale
 
+[![License: LGPL-2.1](https://img.shields.io/badge/License-LGPL--2.1-blue.svg)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-green.svg)](https://nodejs.org)
+[![PatternFly](https://img.shields.io/badge/PatternFly-6-blue.svg)](https://www.patternfly.org)
+
 A [Cockpit](https://cockpit-project.org) application to manage
 [Tailscale](https://tailscale.com) on the local machine.
 
@@ -21,20 +25,24 @@ A [Cockpit](https://cockpit-project.org) application to manage
 
 Requires **Tailscale >= 1.34** (for `tailscale set`) and Cockpit >= 137.
 
-## Development
+## Requirements
 
-Requirements: Node.js >= 20 and npm >= 9.
+* Tailscale >= 1.34
+* Cockpit >= 137
+* Node.js >= 20
+* npm >= 9
+
+## Installation
+
+### From source
 
 ```bash
+$ git clone https://github.com/Nicolazroyale/cockpit-tailscaled.git
+$ cd cockpit-tailscaled
 $ npm install
+$ npm run build
+$ make devel-install
 ```
-
-| Command | Description |
-|---|---|
-| `make dev` / `make watch` | development build / with watch mode |
-| `make build` | production build into `dist/` |
-| `make check` | lint + typecheck + unit tests |
-| `make devel-install` | symlink `dist/` into `~/.local/share/cockpit/tailscale` |
 
 After linking, reload Cockpit (log out and back in the first time).
 `make devel-uninstall` removes the link again.
@@ -45,6 +53,22 @@ After linking, reload Cockpit (log out and back in the first time).
 $ make dist    # release source tarball
 $ make rpm     # binary RPM (requires rpmbuild, e.g. on Fedora/RHEL)
 ```
+
+## Development
+
+```bash
+$ npm install
+```
+
+| Command | Description |
+|---|---|
+| `npm run build` | production build into `dist/` |
+| `npm run watch` | development build with watch mode |
+| `npm run check` | lint + typecheck + unit tests |
+| `npm run lint` | ESLint over `src/` |
+| `npm run typecheck` | TypeScript type checking |
+| `npm run test:unit` | unit tests |
+| `make devel-install` | symlink `dist/` into `~/.local/share/cockpit/tailscale` |
 
 ## License
 

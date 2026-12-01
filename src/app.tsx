@@ -4,15 +4,15 @@ import {
     Alert,
     Button,
     Modal,
+    ModalHeader,
     ModalVariant,
     Page,
     PageSection,
     Spinner,
     Stack,
     StackItem,
-    Text,
-    TextContent,
-    TextVariants,
+    Content,
+    ContentVariants,
 } from '@patternfly/react-core';
 import CogIcon from '@patternfly/react-icons/dist/esm/icons/cog-icon';
 
@@ -41,13 +41,13 @@ export function Application(): React.JSX.Element {
 
                 <StackItem>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                        <TextContent>
-                            <Text component={TextVariants.h1}>Tailscale</Text>
-                            <Text component={TextVariants.p}>
+                        <Content>
+                            <Content component={ContentVariants.h1}>Tailscale</Content>
+                            <Content component={ContentVariants.p}>
                                 Mesh VPN status of this machine.
                                 {version && ` Client version: ${version}.`}
-                            </Text>
-                        </TextContent>
+                            </Content>
+                        </Content>
                         <Button
                             variant="plain"
                             aria-label="Configure Tailscale"
@@ -118,10 +118,11 @@ export function Application(): React.JSX.Element {
             {ready && (
                 <Modal
                     variant={ModalVariant.medium}
-                    title="Tailscale configuration"
-                    description="Changes are applied immediately with 'tailscale set'."
                     isOpen={configOpen}
                     onClose={() => setConfigOpen(false)}>
+                    <ModalHeader
+                        title="Tailscale configuration"
+                        description="Changes are applied immediately with 'tailscale set'." />
                     <SettingsForm
                         prefs={prefs}
                         peers={status.Peer}

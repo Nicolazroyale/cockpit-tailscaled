@@ -25,6 +25,7 @@ const cockpitBreakpointsPlugin = {
     name: 'cockpit-breakpoints',
     setup(build) {
         build.onLoad({ filter: /\.css$/ }, async (args) => {
+            if (args.path.includes('node_modules/@patternfly')) return null;
             const source = await fs.promises.readFile(args.path, 'utf8');
             const contents = source
                     .replace(/768px/g, '428px')
@@ -49,6 +50,9 @@ const stylesPlugins = [
                         .replace(/url.*patternfly-icons-fake-path.*;/g, 'url("../base1/fonts/patternfly.woff") format("woff");')
                         .replace(/@font-face[^}]*patternfly-fonts-fake-path[^}]*}/g, '');
             }
+            // PatternFly 6 ships RedHat fonts under assets/fonts relative to
+            // react-core/dist/styles; esbuild cannot resolve those from the
+            // SCSS entry, so drop the font-face blocks to keep the build green.
             return source;
         },
     }),

@@ -5,7 +5,9 @@
     "target": "es2020",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "typeRoots": ["@types"],
+    "typeRoots": [
+      "@types"
+    ],
     "allowJs": true,
     "checkJs": false,
     "noEmit": true,
@@ -18,13 +20,29 @@
     "noFallthroughCasesInSwitch": true,
     "strict": true,
     "skipLibCheck": true,
-    "lib": ["es2022", "dom", "dom.iterable"],
+    "lib": [
+      "es2022",
+      "dom",
+      "dom.iterable"
+    ],
     "jsx": "react-jsx",
     "paths": {
-      "@app/*": ["src/*"],
-      "@assets/*": ["node_modules/@patternfly/react-core/dist/styles/assets/*"]
-    }
+      "@app/*": [
+        "src/*"
+      ],
+      "@assets/*": [
+        "node_modules/@patternfly/react-core/dist/styles/assets/*"
+      ]
+    },
+    "ignoreDeprecations": "6.0"
   },
-  "include": ["src", "esbuild.config.mjs", "@types"],
-  "exclude": ["node_modules", "dist"]
+  "include": [
+    "src",
+    "esbuild.config.mjs",
+    "@types"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }

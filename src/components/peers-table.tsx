@@ -5,9 +5,8 @@ import {
     Icon,
     Label,
     SearchInput,
-    Text,
-    TextContent,
-    TextVariants,
+    Content,
+    ContentVariants,
     Toolbar,
     ToolbarContent,
     ToolbarItem,
@@ -98,9 +97,9 @@ export function PeersTable({ self, peers, selfSshEnabled, showSubnets }: PeersTa
                     <Tbody>
                         <Tr>
                             <Td colSpan={6}>
-                                <TextContent>
-                                    <Text component={TextVariants.p}>No peers match the current filter.</Text>
-                                </TextContent>
+                                <Content>
+                                    <Content component={ContentVariants.p}>No peers match the current filter.</Content>
+                                </Content>
                             </Td>
                         </Tr>
                     </Tbody>
@@ -202,11 +201,11 @@ function featureBadges(peer: TailscalePeer, selfSshEnabled: boolean, showSubnets
         badges.push(<Label key="ssh" color="green" isCompact>SSH</Label>);
 
     if (peer.ExitNodeOption || peer.ExitNode)
-        badges.push(<Label key="exit-node" color="cyan" isCompact>Exit node</Label>);
+        badges.push(<Label key="exit-node" color="teal" isCompact>Exit node</Label>);
 
     const routes = peerSubnetRoutes(peer);
     if (showSubnets && routes.length > 0)
-        badges.push(<Label key="subnets" color="gold" isCompact>Subnet</Label>);
+        badges.push(<Label key="subnets" color="yellow" isCompact>Subnet</Label>);
 
     /* Key expiry: indicator when disabled, days remaining otherwise */
     if (!peer.KeyExpiry) {
@@ -277,7 +276,7 @@ export function PeersSearch({ value, onChange }: { value: string; onChange: (v: 
     return (
         <Toolbar id="peers-toolbar">
             <ToolbarContent>
-                <ToolbarItem variant="search-filter" widths={{ default: '300px' }}>
+                <ToolbarItem widths={{ default: '300px' }}>
                     <SearchInput
                         aria-label="Filter peers"
                         placeholder="Filter by hostname or IP"
